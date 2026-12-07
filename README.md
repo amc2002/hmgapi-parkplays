@@ -58,6 +58,10 @@ Photos of the head unit's screen (1920x720), taken in the car.
 
 ![A music films library](docs/images/ParkPlays-library.jpg)
 
+**Exit on Wi-Fi:** the offer to bring wireless Android Auto back, here through Bounce Connection.
+
+![Exit question offering to reconnect wireless Android Auto](docs/images/ParkPlays-exit.jpg)
+
 ## Install
 
 1. Download `parkplays-<version>.zip` from the [latest release](https://github.com/amc2002/hmgapi-parkplays/releases/latest).
