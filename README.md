@@ -46,6 +46,10 @@ the next section before installing.
 
 Photos of the head unit's screen (1920x720), taken in the car.
 
+**Sign-in:** the code to enter at plex.tv/link on your phone (this one has long expired), and Exit.
+
+![Sign-in screen with the link code](docs/images/ParkPlays-signin.jpg)
+
 **Home:** Continue Watching, one button per library, the default quality, Exit and Sign out.
 
 ![Home screen with Continue Watching](docs/images/ParkPlays-home.jpg)
@@ -53,10 +57,6 @@ Photos of the head unit's screen (1920x720), taken in the car.
 **A library:** the poster grid, 60 titles at a time.
 
 ![A music films library](docs/images/ParkPlays-library.jpg)
-
-**Sign-in:** the code to enter at plex.tv/link on your phone (this one has long expired), and Exit.
-
-![Sign-in screen with the link code](docs/images/ParkPlays-signin.jpg)
 
 ## Install
 
