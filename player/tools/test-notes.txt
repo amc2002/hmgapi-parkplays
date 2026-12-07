@@ -1,0 +1,10 @@
+FOR THIS TEST, PLEASE NOTE (car run 17: 0.14.1, the release candidate)
+0. Before installing: car on, stick in for 30 seconds without opening
+   ParkPlays (fetches run 16's log from the head unit).
+1. Install 0.14.1 from this stick WITHOUT uninstalling 0.14.0: it should
+   install as an update (same app key) and keep your sign-in.
+2. Play one title for a minute.
+3. Use Exit: are both buttons tall enough for "Reconnect wireless /
+   Android Auto" on two rows? A photo helps.
+4. Leave the stick in 30 seconds after closing the app, then bring back
+   ParkPlays/player-log.txt.

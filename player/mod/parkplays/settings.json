@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "settings": [
+    {
+      "key": "stay_signed_in",
+      "type": "toggle",
+      "default": false,
+      "title": "Stay signed in",
+      "apply": "live",
+      "description": "Keeps your Plex sign-in saved on the head unit, so you don't need a new code each time. A slight security risk: anything with root access to the head unit could read it. When this is off, Sign out and Exit delete the sign-in, and it is never saved."
+    }
+  ]
+}

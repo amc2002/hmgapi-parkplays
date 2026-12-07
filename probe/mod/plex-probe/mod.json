@@ -1,0 +1,55 @@
+{
+  "id": "plex-probe",
+  "name": "Plex Probe (test)",
+  "version": "0.1.2",
+  "hmgapi": ">=1.1.0",
+  "authors": [
+    "amc2002"
+  ],
+  "license": "AGPL-3.0",
+  "description": "Throwaway test for the EV6 Plex player: measures storage, network, Plex sign-in and video playback, and writes a report to the USB stick. Remove after the test.",
+  "apps": [
+    {
+      "apk": "app/PlexProbe.apk",
+      "package": "dev.amc2002.plexprobe"
+    }
+  ],
+  "services": [
+    {
+      "name": "export",
+      "script": "svc/export.sh",
+      "user": "root",
+      "start": "android",
+      "restart": true
+    }
+  ],
+  "wifi": {
+    "home": true
+  },
+  "not_while_driving": [
+    "dev.amc2002.plexprobe"
+  ],
+  "usb": [
+    "PlexProbe"
+  ],
+  "vehicle": {
+    "read": [
+      "gear.park",
+      "driving.restricted"
+    ]
+  },
+  "provides": {
+    "launcher": [
+      {
+        "id": "plexprobe",
+        "title": "Plex Probe",
+        "package": "dev.amc2002.plexprobe",
+        "class": ".ProbeActivity",
+        "icon": "icon.png",
+        "icon_night": "icon_night.png",
+        "icon_disabled": "icon_disabled.png",
+        "icon_disabled_night": "icon_disabled_night.png"
+      }
+    ]
+  }
+}

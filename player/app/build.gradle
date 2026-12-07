@@ -1,0 +1,60 @@
+plugins { id "com.android.application" }
+
+def hmgapiSdk = System.getenv("HMGAPI_SDK")
+if (!hmgapiSdk) throw new GradleException("set HMGAPI_SDK to the unpacked HMG-API mod SDK (see tools/local.env.example)")
+
+android {
+    namespace "dev.amc2002.parkplay"
+    compileSdk 35
+    defaultConfig {
+        applicationId "dev.amc2002.parkplay"
+        minSdk 19
+        targetSdk 19
+        versionCode 18
+        versionName "0.14.1"
+        multiDexEnabled true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    // 0.14.0: release builds are signed with the ParkPlays app key (PKCS12, alias "parkplays"), never the debug key.
+    // Its path and password come only from the environment; nothing about the key is in this repository.
+    signingConfigs {
+        release {
+            def ks = System.getenv("PARKPLAYS_KEYSTORE")
+            def pw = System.getenv("PARKPLAYS_KEYSTORE_PASSWORD")
+            if (ks && pw) {
+                storeFile file(ks)
+                storeType "pkcs12"
+                storePassword pw
+                keyAlias "parkplays"
+                keyPassword pw
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            signingConfig signingConfigs.release
+        }
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+gradle.taskGraph.whenReady { graph ->
+    def releasing = graph.allTasks.any { it.project == project && it.name == "packageRelease" }
+    if (releasing && !(System.getenv("PARKPLAYS_KEYSTORE") && System.getenv("PARKPLAYS_KEYSTORE_PASSWORD"))) {
+        throw new GradleException("release builds need PARKPLAYS_KEYSTORE and PARKPLAYS_KEYSTORE_PASSWORD (the ParkPlays app key)")
+    }
+}
+
+dependencies {
+    implementation "androidx.media3:media3-exoplayer:1.4.1"
+    implementation "androidx.media3:media3-exoplayer-hls:1.4.1"
+    implementation "androidx.multidex:multidex:2.0.1"
+    implementation files("${hmgapiSdk}/lib/hmgapi-client.jar")
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.json:json:20240303"
+}

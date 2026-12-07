@@ -1,0 +1,2 @@
+-keep class hmgapi.** { *; }
+-dontwarn hmgapi.**

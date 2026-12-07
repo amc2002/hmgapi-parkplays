@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- This head unit's ActivityManager requires GET_TASKS for Activity.finish() (car run 3; design 8b). -->
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <application
+        android:name=".App"
+        android:label="ParkPlays"
+        android:allowBackup="false"
+        android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen">
+        <activity android:name=".ui.HomeActivity" android:exported="true" android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.LibraryActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".ui.ShowActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".ui.SignInActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".ui.PlayerActivity" android:exported="false" android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|locale|fontScale" />
+    </application>
+</manifest>

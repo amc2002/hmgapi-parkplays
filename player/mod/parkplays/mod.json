@@ -1,0 +1,32 @@
+{
+  "id": "parkplays",
+  "name": "ParkPlays",
+  "version": "0.14.1",
+  "hmgapi": ">=1.1.0",
+  "authors": ["amc2002"],
+  "license": "AGPL-3.0",
+  "description": "Plays your Plex library on the head unit while parked: sign in at plex.tv/link, Continue Watching, libraries, quality choice. Closed by the car when not in Park. Not affiliated with Plex, Inc.",
+  "apps": [
+    { "apk": "app/ParkPlay.apk", "package": "dev.amc2002.parkplay" }
+  ],
+  "services": [
+    { "name": "export", "script": "svc/export.sh", "user": "root", "start": "android", "restart": true }
+  ],
+  "wifi": { "home": true },
+  "not_while_driving": ["dev.amc2002.parkplay"],
+  "usb": ["ParkPlays"],
+  "provides": {
+    "launcher": [
+      {
+        "id": "parkplays",
+        "title": "ParkPlays",
+        "package": "dev.amc2002.parkplay",
+        "class": ".ui.HomeActivity",
+        "icon": "icon.png",
+        "icon_night": "icon_night.png",
+        "icon_disabled": "icon_disabled.png",
+        "icon_disabled_night": "icon_disabled_night.png"
+      }
+    ]
+  }
+}

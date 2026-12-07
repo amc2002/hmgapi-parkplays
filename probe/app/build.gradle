@@ -1,0 +1,38 @@
+plugins { id "com.android.application" }
+
+def hmgapiSdk = System.getenv("HMGAPI_SDK")
+if (!hmgapiSdk) throw new GradleException("set HMGAPI_SDK to the unpacked HMG-API mod SDK")
+
+android {
+    namespace "dev.amc2002.plexprobe"
+    compileSdk 35
+    defaultConfig {
+        applicationId "dev.amc2002.plexprobe"
+        minSdk 19
+        targetSdk 19
+        versionCode 3
+        versionName "0.1.2"
+        multiDexEnabled true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            signingConfig signingConfigs.debug
+        }
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    implementation "androidx.media3:media3-exoplayer:1.4.1"
+    implementation "androidx.media3:media3-exoplayer-hls:1.4.1"
+    implementation "androidx.multidex:multidex:2.0.1"
+    implementation files("${hmgapiSdk}/lib/hmgapi-client.jar")
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.json:json:20240303"
+}

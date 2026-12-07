@@ -1,0 +1,9 @@
+build/
+.gradle/
+local.properties
+dist/
+*.key
+*.p12
+*.jks
+.superpowers/
+local.env
