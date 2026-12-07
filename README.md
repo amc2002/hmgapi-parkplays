@@ -37,7 +37,7 @@ the next section before installing.
   only then).
 - **Sound and picture** may be slightly out of step on this head unit: the player's **Sync** button shifts them
   (car runs 10-12 settled at -50 to -150 ms).
-- **No subtitles or audio-track choice yet.**
+- **No subtitles or audio-track choice yet** (both are on the [roadmap](#roadmap)).
 - **Stay signed in** (off at first) keeps your sign-in on the head unit; anything with root access there could read it.
 - **The diagnostics log** (`ParkPlays/player-log.txt` on the USB stick) hides your Plex sign-in and your server's
   address, but lists what you played.
@@ -88,6 +88,17 @@ To remove it: HMG-API app > Mods > ParkPlays > Uninstall.
   Auto back. **Sign out** forgets the sign-in on the head unit and cancels it at plex.tv. **Stay signed in**
   (HMG-API app > Mods > ParkPlays) keeps it across Exit and restarts.
 - Leaving the app keeps the radio silent until something else plays.
+
+## Roadmap
+
+Planned, in no particular order and with no dates yet:
+
+- **Subtitles:** choose a subtitle track while playing.
+- **Audio track selection:** choose another language or commentary track while playing.
+- **Watched / unwatched:** mark a movie or episode as watched or unwatched from the app.
+- **Remove from Continue Watching:** take a title off the home screen's Continue Watching row.
+
+Suggestions are welcome as [issues](https://github.com/amc2002/hmgapi-parkplays/issues).
 
 ## Reporting problems
 

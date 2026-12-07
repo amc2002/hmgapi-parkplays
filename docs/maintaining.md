@@ -101,8 +101,8 @@ Read `ParkPlays/player-log.txt` from the stick (`ParkPlay/` 0.11.0-0.12.1, `Plex
 
 - The automatic quality drop has fired on the car only once (car run 12, before the 0.11.2 crash fix and the 0.12.0
   rules); runs 13-15 never had a slow enough link. A run on a deliberately slow link would settle it.
-- Milestone 3, not planned yet (a plan is written in `docs/` before building starts). Candidates: subtitles and audio
-  tracks; flag Dolby Vision profile 5 titles before playing; from the 0.11.0 review: the Stay signed in read can take
+- Milestone 3, not planned yet (a plan is written in `docs/` before building starts). Roadmap (README): subtitles, audio
+  track selection, mark watched / unwatched, remove from Continue Watching. Other candidates: flag Dolby Vision profile 5 titles before playing; from the 0.11.0 review: the Stay signed in read can take
   up to ~9 s (three HMG-API calls), a turned-off mod is logged as "not reachable", every sign-out failure is labelled
   "offline", a 401 during a load could open the sign-in screen twice; Home's background loading while signing out
   (car run 12: harmless errors in the log); after an Exit from the code screen the closed sign-in poll is logged as
